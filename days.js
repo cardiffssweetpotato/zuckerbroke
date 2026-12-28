@@ -1,9 +1,7 @@
-// Add a new day at the bottom. url: the item page (leave out until it exists)
-// state: 'now' (asking), 'next' (coming), 'dead' (killed), 'real' (being built)
+// Every day: add one line. The page sorts them, splits them into pages and fills the empty tiles
+// { n: 1, title: '', text: '', url: 'the item page' }
+// real: true keeps it on top of every page (people wanted it, so it is being built)
 const X_URL = 'https://x.com/mzuckerbroke'
 const DAYS = [
-  { n: 0, title: 'Hello, I\'m broke', text: 'No product yet. Just me, a laptop and a question: what annoyed you today?', state: 'now' },
-  { n: 1, title: 'Could be yours', text: 'Reply on X with something that annoyed you. I pick one and build it.', state: 'next' },
-  { n: 2, title: 'Still empty', text: '', state: 'next' },
-  { n: 3, title: 'Also empty', text: '', state: 'next' },
+  { n: 0, title: 'Hello, I\'m broke', text: 'No product yet. Just me, a laptop and a question: what annoyed you today?' },
 ]

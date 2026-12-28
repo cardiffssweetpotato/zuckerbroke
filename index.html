@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://cardiffssweetpotato.github.io/zuckerbroke/img/card.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000"><link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4"></head><body>
+<link rel="stylesheet" href="style.css?v=5"></head><body>
 <main>
 <section id="top" class="paper">
 <h1><span class="m">Mark<sup aria-hidden="true">$0</sup></span> <span class="z">Zuckerbroke</span></h1>
@@ -17,18 +17,25 @@
 <div class="idx"><h2 class="cap">Who</h2><p>Mark Zuckerberg dropped out of Harvard and built an empire. I'm still in college. I don't have the guts to drop out, and I don't have the money either.</p><a class="cap go" href="#days">[ See the days ]</a></div>
 <div class="abt"><h2 class="cap">Why</h2><p>I've been trying to build a startup since 2023. I kept building what I wanted, not what people needed. So now I ask first.</p></div>
 </section>
-<section id="days"><p class="say">Every day gets a number. Some will die. That's the point.</p><ol id="l"></ol></section>
+<section id="days"><p class="say">Every day gets a number. Some will die. That's the point.</p><div id="real" hidden><h2 class="cap">People wanted these</h2><ol id="rl" class="g"></ol></div><ol id="l" class="g"></ol><nav id="pg" class="cap" aria-label="Pages" hidden></nav></section>
 <section id="rule" class="paper"><h2 class="cap">The rule</h2>
 <ol><li>One problem a&nbsp;day</li><li>Build it fast</li><li>Nobody cares? <s>Dead</s></li><li>You want it? <em>For real</em></li></ol></section>
 <section id="ask"><img id="fc" src="img/face.webp" alt="" width="1000" height="1000"><h2><span>What annoyed you today?</span></h2><p>Tell me in a reply on X. It might be the next number.</p><a id="x" class="cap btn" hidden>Reply on X</a></section>
 </main>
 <footer><p>Not that Mark. Not affiliated with Meta.</p></footer>
-<script src="days.js?v=4"></script>
+<script src="days.js?v=5"></script><script src="pages.js?v=1"></script>
 <script>{
-const $=i=>document.getElementById(i),S={now:'Asking now',next:'Next up',dead:'Dead',real:'Building it for real'};
-let first=true;
-$('l').innerHTML=DAYS.map(d=>{const s=d.state==='next'&&!first?'Empty':S[d.state];if(d.state==='next')first=false;const T=d.url?'a':'div';
-return`<li class="${d.state}"><${T} class="t"${d.url?` href="${d.url}"`:''}><span class="cap">Day ${d.n}</span><b aria-hidden="true">${d.n}</b></${T}><small class="cap">${s}</small><h3>${d.title}</h3>${d.text?`<p>${d.text}</p>`:''}</li>`}).join('');
+const $=i=>document.getElementById(i),top=Math.max(...DAYS.map(d=>d.n)),real=DAYS.filter(d=>d.real);
+// Fewer than four days: count up and fill the gaps. After that: newest first
+let list=[...DAYS].sort((a,b)=>b.n-a.n);
+if(list.length<4){list.reverse();for(let k=list.length,n=top+1;k<4;k++,n++)list.push(n===top+1?{n,title:'Could be yours',text:'Reply on X with something that annoyed you. I pick one and build it.',s:'Next up'}:{n,title:'Still empty',s:'Empty'})}
+const tile=d=>{const T=d.url?'a':'div',s=d.s||(d.real?'Building it for real':d.n===top?'Asking now':'');
+return`<li class="${d.n===top?'now':''}"><${T} class="t"${d.url?` href="${d.url}"`:''}><span class="cap">Day ${d.n}</span><b aria-hidden="true" class="d${String(d.n).length}">${d.n}</b></${T}>${s?`<small class="cap">${s}</small>`:''}<h3>${d.title}</h3>${d.text?`<p>${d.text}</p>`:''}</li>`};
+// Two and three digit days are stretched to fill the tile
+const fit=()=>document.querySelectorAll('.t b:not(.d1)').forEach(b=>{b.style.transform='none';const r=document.createRange();r.selectNodeContents(b);const q=b.parentNode,w=q.clientWidth*.93/r.getBoundingClientRect().width,h=q.clientHeight*.80/(b.offsetHeight*.70);b.style.transform=`scale(${w},${Math.min(h,w*2.3)})`});
+$('rl').innerHTML=real.map(tile).join('');$('real').hidden=!real.length;
+paged({list,box:$('l'),nav:$('pg'),top:$('days'),label:'Page',draw:a=>{$('l').innerHTML=a.map(tile).join('');fit()}});
+document.fonts.ready.then(fit);addEventListener('resize',fit);
 if(X_URL){$('x').href=X_URL;$('x').hidden=false}
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){for(const[i,a]of[['me','me'],['fc','face']]){const o=`img/${a}.webp`,b=`img/${a}-blink.webp`;new Image().src=b;const e=$(i);const k=()=>{e.src=b;setTimeout(()=>{e.src=o},130);setTimeout(k,2200+Math.random()*2600)};setTimeout(k,1500)}}
 }</script>
