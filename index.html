@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mark Zuckerbroke</title>
+<meta name="description" content="I'm in college, I'm broke, and I build a fix for one real problem a day.">
+<link rel="canonical" href="https://cardiffssweetpotato.github.io/zuckerbroke/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cardiffssweetpotato.github.io/zuckerbroke/">
+<meta property="og:title" content="Mark Zuckerbroke"><meta property="og:description" content="One real problem a day. Built fast, killed faster.">
+<meta property="og:image" content="https://cardiffssweetpotato.github.io/zuckerbroke/img/card.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000"><link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4"></head><body>
+<main>
+<section id="top" class="paper">
+<h1><span class="m">Mark<sup aria-hidden="true">$0</sup></span> <span class="z">Zuckerbroke</span></h1>
+<p class="lead cap">One real problem a&nbsp;day</p>
+<figure><img id="me" src="img/me.webp" alt="Drawing of a guy in a hoodie behind a laptop with a pineapple on it" width="1000" height="1000"></figure>
+<div class="idx"><h2 class="cap">Who</h2><p>Mark Zuckerberg dropped out of Harvard and built an empire. I'm still in college. I don't have the guts to drop out, and I don't have the money either.</p><a class="cap go" href="#days">[ See the days ]</a></div>
+<div class="abt"><h2 class="cap">Why</h2><p>I've been trying to build a startup since 2023. I kept building what I wanted, not what people needed. So now I ask first.</p></div>
+</section>
+<section id="days"><p class="say">Every day gets a number. Some will die. That's the point.</p><ol id="l"></ol></section>
+<section id="rule" class="paper"><h2 class="cap">The rule</h2>
+<ol><li>One problem a&nbsp;day</li><li>Build it fast</li><li>Nobody cares? <s>Dead</s></li><li>You want it? <em>For real</em></li></ol></section>
+<section id="ask"><img id="fc" src="img/face.webp" alt="" width="1000" height="1000"><h2><span>What annoyed you today?</span></h2><p>Tell me in a reply on X. It might be the next number.</p><a id="x" class="cap btn" hidden>Reply on X</a></section>
+</main>
+<footer><p>Not that Mark. Not affiliated with Meta.</p></footer>
+<script src="days.js?v=4"></script>
+<script>{
+const $=i=>document.getElementById(i),S={now:'Asking now',next:'Next up',dead:'Dead',real:'Building it for real'};
+let first=true;
+$('l').innerHTML=DAYS.map(d=>{const s=d.state==='next'&&!first?'Empty':S[d.state];if(d.state==='next')first=false;const T=d.url?'a':'div';
+return`<li class="${d.state}"><${T} class="t"${d.url?` href="${d.url}"`:''}><span class="cap">Day ${d.n}</span><b aria-hidden="true">${d.n}</b></${T}><small class="cap">${s}</small><h3>${d.title}</h3>${d.text?`<p>${d.text}</p>`:''}</li>`}).join('');
+if(X_URL){$('x').href=X_URL;$('x').hidden=false}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){for(const[i,a]of[['me','me'],['fc','face']]){const o=`img/${a}.webp`,b=`img/${a}-blink.webp`;new Image().src=b;const e=$(i);const k=()=>{e.src=b;setTimeout(()=>{e.src=o},130);setTimeout(k,2200+Math.random()*2600)};setTimeout(k,1500)}}
+}</script>
+<script data-goatcounter="https://startupuniv.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
