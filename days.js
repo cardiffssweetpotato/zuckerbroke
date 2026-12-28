@@ -4,4 +4,5 @@
 const X_URL = 'https://x.com/mzuckerbroke'
 const DAYS = [
   { n: 0, title: 'Hello, I\'m broke', text: 'No product yet. Just me, a laptop and a question: what annoyed you today?' },
+  { n: 1, title: 'Secret Budget', text: 'Your friends picked a $90 dinner. You have $12. Everyone types what they can spend, in secret.', url: 'budget/' },
 ]
