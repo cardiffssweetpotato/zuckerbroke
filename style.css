@@ -23,11 +23,12 @@ figure img{position:absolute;width:112%;max-width:none;left:-6%;top:6%}
 /* 날짜 */
 #days{padding:34px 0 64px}.say{max-width:15em;font-size:20px;line-height:1.35;padding:0 var(--in)}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:34px var(--g);margin-top:36px;align-items:start}
-.g li:nth-child(2n+1){margin-top:88px}.g li:nth-child(2n):last-child,.g li:nth-child(2n+1):last-child{margin-bottom:0}.g li:nth-child(n+3){margin-top:0}.g li:nth-child(2n+4){margin-top:-60px}
+.g li:nth-child(2n+1){margin-top:88px}.g li:nth-child(2n):last-child,.g li:nth-child(2n+1):last-child{margin-bottom:0}.g li:nth-child(n+3){margin-top:0}.g li:nth-child(2n+4){margin-top:-30px}
 #real h2{padding:0 var(--in);margin-top:44px;color:var(--y)}#real .g{margin-top:14px}#real .g li:nth-child(n){margin-top:0}
 #pg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:48px}#pg[hidden]{display:none}
 #pg a,#pg i{display:grid;place-items:center;min-width:52px;height:56px;padding:0 10px;font-size:25px;font-style:normal;text-decoration:none}#pg a{border:3px solid #ffffff55}#pg i{min-width:20px;padding:0}
 #pg [aria-current]{background:var(--w);border-color:var(--w);color:var(--k)}
+.w{display:block;color:inherit;text-decoration:none}
 .t{position:relative;display:block;height:clamp(290px,82vw,340px);background:var(--w);color:var(--k);overflow:hidden;text-decoration:none}
 .t span{position:absolute;left:10px;top:9px;z-index:1}
 .t b{position:absolute;left:50%;bottom:-.17em;translate:-46% 0;font:900 clamp(300px,86vw,372px)/1 Archivo;font-stretch:112%;letter-spacing:-.05em}
@@ -65,4 +66,4 @@ figure{grid-column:2;grid-row:2/4;height:auto;min-height:36vw;margin-top:16px}fi
 #rule li{font-size:clamp(70px,9.600vw,160px)}
 #ask{background:#dfe5e8;padding:38vw var(--in) 26px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 24px}#ask img{width:104vw;top:-24vw}#ask h2{grid-column:1/-1;font-size:9.100vw;white-space:nowrap}
 #ask p{justify-self:start}.btn{margin:18px 0 0;padding:0 40px;background:var(--k);color:var(--y)}}
-@media (hover:hover){.btn:hover{background:var(--w);color:var(--k)}a.t:hover{background:var(--y)}}
+@media (hover:hover){.btn:hover{background:var(--w);color:var(--k)}a.w:hover .t{background:var(--y)}a.w:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}}
